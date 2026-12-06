@@ -50,6 +50,8 @@ void MotorControl_UpdateSwitch(void)
 /* 根据遥控选定的大小符模式计算转速及电流输出。 */
 void MotorControl_Step(void)
 {
+    float target_rpm = motor_speed[0].target_rpm;
+
     //===================大符速度计算========================
     if (game_state.is_big)
     {
@@ -76,7 +78,7 @@ void MotorControl_Step(void)
 
         motor_state.sin_value = sin(motor_state.w_x_1 * usTms / 1000.0f + motor_state.sin_phase);
         // 曲线值换算为 PID 使用的目标转速，单位 rpm。
-        motor_speed[0].target_rpm =
+        target_rpm =
             (motor_state.a_x_1 * motor_state.sin_value + motor_state.b) * 907;
 
         for (int i = 0; i <= 4; i++)
@@ -90,7 +92,7 @@ void MotorControl_Step(void)
     {
         /* 离开大符模式，允许下一次进入时重新计算相位 */
         motor_state.prev_big_speed = 0;
-        motor_speed[0].target_rpm = 950.0f; //目标速度rpm
+        target_rpm = 950.0f; //目标速度rpm
         for (int i = 0; i <= 4; i++)
         {
             Board_Order_info[i].Small_or_Big = SMALL;
@@ -98,15 +100,19 @@ void MotorControl_Step(void)
     }
 
     //===================电机 PID 计算与输出========================
-    if (motor_state.motor_control == 1)
+    const uint8_t motor_running = motor_state.motor_control == 1;
+    if (motor_running && motor_state.change_direction)
     {
-        if (motor_state.change_direction)
-        {
-            motor_speed[0].target_rpm = -motor_speed[0].target_rpm; // 翻转方向
-        }
+        target_rpm = -target_rpm;
+    }
 
+    // 应用转向后一次写入，避免调试采样读到取反前的目标转速。
+    motor_speed[0].target_rpm = target_rpm;
+
+    if (motor_running)
+    {
         int16_t current_cmd =
-            MotorSpeedControl_CalcCurrent(motor_speed[0].target_rpm, motor_speed[0].measured_rpm);
+            MotorSpeedControl_CalcCurrent(target_rpm, motor_speed[0].measured_rpm);
         CAN_cmd_motor(current_cmd, 0, 0, 0);
     }
 }

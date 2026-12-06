@@ -1,4 +1,4 @@
-﻿/********************************************************************************
+/********************************************************************************
   * @file		Motor.c
 	* @author    RobotPilots@2022
   * @version		V1.0.0
@@ -34,8 +34,8 @@ void MotorSpeedControl_Reset(void)
 
 void MotorSpeedControl_Init(void)
 {
-    speed_pid.kp = 18.0f;
-    speed_pid.ki = 0.2f;
+    speed_pid.kp = 12.0f;
+    speed_pid.ki = 0.03f;
     speed_pid.kd = 0.0f;
     //before in the old version,kd=0.015f,but not used in the calculation,so set it to 0.0f
     speed_pid.integral_limit = 5000u;
@@ -95,7 +95,7 @@ static void pid_calc(pid_t *pid, float measure, float target)
 int16_t MotorSpeedControl_CalcCurrent(float target_rpm, int16_t measured_rpm)
 {
     // 沿用当前电机的控制行为，每轮只计入本轮积分增量。
-    speed_pid.iout = 0.0f;
+    //speed_pid.iout = 0.0f;
     pid_calc(&speed_pid, measured_rpm, target_rpm);
 
     return (int16_t)speed_pid.pos_out;
