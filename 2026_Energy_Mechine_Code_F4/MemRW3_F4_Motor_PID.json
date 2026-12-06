@@ -1,0 +1,499 @@
+{
+  "elf_path": "D:\\桌面\\道具\\大符\\Energy_mechine-main\\2026_Energy_Mechine_Code_F4\\MDK-ARM\\2023_Energy_Mechine_Code_F4\\2023_Energy_Mechine_Code_F4.axf",
+  "probe_chip": "STM32F407VETx",
+  "probe_protocol": "SWD",
+  "probe_speed_khz": 1000,
+  "variables": [
+    {
+      "name": "motor_speed[0].target_rpm",
+      "address": 536872552,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "motor_speed[0].measured_rpm",
+      "address": 536872556,
+      "ext_type": "I16",
+      "size": 2
+    },
+    {
+      "name": "speed_pid.kp",
+      "address": 536872512,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.ki",
+      "address": 536872516,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.kd",
+      "address": 536872520,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.integral_limit",
+      "address": 536872524,
+      "ext_type": "U32",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.output_limit",
+      "address": 536872528,
+      "ext_type": "U32",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.previous_error",
+      "address": 536872532,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.pout",
+      "address": 536872536,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.iout",
+      "address": 536872540,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.dout",
+      "address": 536872544,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "speed_pid.pos_out",
+      "address": 536872548,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "game_state.is_small",
+      "address": 536871204,
+      "ext_type": "U8",
+      "size": 1
+    },
+    {
+      "name": "game_state.is_big",
+      "address": 536871205,
+      "ext_type": "U8",
+      "size": 1
+    },
+    {
+      "name": "motor_state.motor_control",
+      "address": 536895860,
+      "ext_type": "U8",
+      "size": 1
+    },
+    {
+      "name": "motor_state.change_direction",
+      "address": 536895868,
+      "ext_type": "I8",
+      "size": 1
+    },
+    {
+      "name": "motor_state.sin_value",
+      "address": 536895864,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "motor_state.sin_phase",
+      "address": 536895872,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "motor_state.a_x_1",
+      "address": 536895884,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "motor_state.w_x_1",
+      "address": 536895892,
+      "ext_type": "Float",
+      "size": 4
+    },
+    {
+      "name": "motor_state.b",
+      "address": 536895896,
+      "ext_type": "Float",
+      "size": 4
+    }
+  ],
+  "plugins": [
+    {
+      "plugin_id": "chart",
+      "payload": {
+        "legends": [
+          {
+            "variable_name": "motor_speed[0].target_rpm",
+            "variable_address": 536872552,
+            "variable_type": "Float",
+            "variable_size": 4,
+            "curve_name": "目标转速 (rpm)",
+            "color": [
+              30,
+              144,
+              255,
+              255
+            ],
+            "visible": true,
+            "buffer_size": 10000,
+            "retain_all": true
+          },
+          {
+            "variable_name": "motor_speed[0].measured_rpm",
+            "variable_address": 536872556,
+            "variable_type": "I16",
+            "variable_size": 2,
+            "curve_name": "实际转速 (rpm)",
+            "color": [
+              255,
+              140,
+              0,
+              255
+            ],
+            "visible": true,
+            "buffer_size": 10000,
+            "retain_all": true
+          }
+        ],
+        "show_sparse_points": false,
+        "sparse_point_threshold": 200
+      }
+    },
+    {
+      "plugin_id": "table",
+      "payload": {
+        "roots": [
+          {
+            "label": "速度环 PID",
+            "source_name": "speed_pid",
+            "source_address": 536872512,
+            "expanded": true,
+            "variable": null,
+            "children": [
+              {
+                "label": "Kp",
+                "source_name": "speed_pid.kp",
+                "source_address": 536872512,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.kp",
+                  "variable_address": 536872512,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "Ki",
+                "source_name": "speed_pid.ki",
+                "source_address": 536872516,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.ki",
+                  "variable_address": 536872516,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "Kd",
+                "source_name": "speed_pid.kd",
+                "source_address": 536872520,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.kd",
+                  "variable_address": 536872520,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "积分限幅",
+                "source_name": "speed_pid.integral_limit",
+                "source_address": 536872524,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.integral_limit",
+                  "variable_address": 536872524,
+                  "variable_type": "U32",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "电流指令限幅",
+                "source_name": "speed_pid.output_limit",
+                "source_address": 536872528,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.output_limit",
+                  "variable_address": 536872528,
+                  "variable_type": "U32",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "上一轮转速误差 (rpm)",
+                "source_name": "speed_pid.previous_error",
+                "source_address": 536872532,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.previous_error",
+                  "variable_address": 536872532,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "P 项输出",
+                "source_name": "speed_pid.pout",
+                "source_address": 536872536,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.pout",
+                  "variable_address": 536872536,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "I 项输出",
+                "source_name": "speed_pid.iout",
+                "source_address": 536872540,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.iout",
+                  "variable_address": 536872540,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "D 项输出",
+                "source_name": "speed_pid.dout",
+                "source_address": 536872544,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.dout",
+                  "variable_address": 536872544,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "限幅后电流指令",
+                "source_name": "speed_pid.pos_out",
+                "source_address": 536872548,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "speed_pid.pos_out",
+                  "variable_address": 536872548,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "大小符模式",
+            "source_name": "game_state",
+            "source_address": 536871192,
+            "expanded": true,
+            "variable": null,
+            "children": [
+              {
+                "label": "小符模式",
+                "source_name": "game_state.is_small",
+                "source_address": 536871204,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "game_state.is_small",
+                  "variable_address": 536871204,
+                  "variable_type": "U8",
+                  "variable_size": 1,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "大符模式",
+                "source_name": "game_state.is_big",
+                "source_address": 536871205,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "game_state.is_big",
+                  "variable_address": 536871205,
+                  "variable_type": "U8",
+                  "variable_size": 1,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "电机状态与大符曲线",
+            "source_name": "motor_state",
+            "source_address": 536895860,
+            "expanded": true,
+            "variable": null,
+            "children": [
+              {
+                "label": "电机运行",
+                "source_name": "motor_state.motor_control",
+                "source_address": 536895860,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.motor_control",
+                  "variable_address": 536895860,
+                  "variable_type": "U8",
+                  "variable_size": 1,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "转向翻转",
+                "source_name": "motor_state.change_direction",
+                "source_address": 536895868,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.change_direction",
+                  "variable_address": 536895868,
+                  "variable_type": "I8",
+                  "variable_size": 1,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "正弦值",
+                "source_name": "motor_state.sin_value",
+                "source_address": 536895864,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.sin_value",
+                  "variable_address": 536895864,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "相位偏移 (rad)",
+                "source_name": "motor_state.sin_phase",
+                "source_address": 536895872,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.sin_phase",
+                  "variable_address": 536895872,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "幅值 a",
+                "source_name": "motor_state.a_x_1",
+                "source_address": 536895884,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.a_x_1",
+                  "variable_address": 536895884,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "角频率 ω (rad/s)",
+                "source_name": "motor_state.w_x_1",
+                "source_address": 536895892,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.w_x_1",
+                  "variable_address": 536895892,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              },
+              {
+                "label": "基值 b",
+                "source_name": "motor_state.b",
+                "source_address": 536895896,
+                "expanded": false,
+                "variable": {
+                  "variable_name": "motor_state.b",
+                  "variable_address": 536895896,
+                  "variable_type": "Float",
+                  "variable_size": 4,
+                  "enabled": true,
+                  "refresh_hz": 10
+                },
+                "children": []
+              }
+            ]
+          }
+        ],
+        "show_svd": false,
+        "svd_path": null,
+        "svd_registers": []
+      }
+    }
+  ]
+}
